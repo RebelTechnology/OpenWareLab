@@ -142,7 +142,7 @@ function onMidiInitialised(){
     for (var i = 0; i < HoxtonOwl.midiClient.midiOutputs.length; i++) {
 	var name = HoxtonOwl.midiClient.midiOutputs[i].name;
 	console.log("option: "+i+": "+name);
-        if (!outConnected && name.match('^OWL-')) {
+        if (!outConnected && name.match('^OWL')) {
             HoxtonOwl.midiClient.selectMidiOutput(i);
             outConnected = true;
 	    $('#midiOutputs').append($('<option>', {value:i, text: name, selected: true}));
@@ -153,7 +153,7 @@ function onMidiInitialised(){
     for (var i = 0; i < HoxtonOwl.midiClient.midiInputs.length; i++) {
 	var name = HoxtonOwl.midiClient.midiInputs[i].name;
 	console.log("option: "+i+": "+name);
-        if (!inConnected && name.match('^OWL-')) {
+        if (!inConnected && name.match('^OWL')) {
             HoxtonOwl.midiClient.selectMidiInput(i);
             inConnected = true;
 	    $('#midiInputs').append($('<option>', {value:i, text: name, selected: true}));
